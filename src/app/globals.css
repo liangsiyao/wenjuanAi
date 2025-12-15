@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Vibrant Theme Colors */
+  --primary: 260 100% 65%; /* #8b5cf6 Violet */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 320 100% 70%; /* #ff66cc Pink/Magenta */
+  --secondary-foreground: 0 0% 100%;
+  
+  --accent: 180 100% 40%; /* #00cccc Teal */
+  --accent-foreground: 0 0% 100%;
+  
+  --background: 240 30% 98%;
+  --foreground: 240 10% 3.9%;
+  
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  
+  --radius: 0.75rem;
+}
+
+body {
+  color: hsl(var(--foreground));
+  background: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+  background-color: #f0fdfa; /* Light fallback */
+  background-image: 
+    radial-gradient(at 40% 20%, hsla(260, 100%, 75%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsla(320, 100%, 80%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsla(180, 100%, 70%, 0.1) 0px, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+  }
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/40 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+}
